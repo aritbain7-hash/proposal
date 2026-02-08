@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>A Question For You 💌</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  * {
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+  }
+
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffd6e8, #e0c3fc);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .container {
+    background: #fff;
+    padding: 40px 30px;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    text-align: center;
+    width: 90%;
+    max-width: 420px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  h1 {
+    color: #444;
+    margin-bottom: 30px;
+  }
+
+  .buttons {
+    position: relative;
+    height: 70px;
+  }
+
+  button {
+    border: none;
+    padding: 14px 26px;
+    font-size: 1.05rem;
+    border-radius: 30px;
+    cursor: pointer;
+  }
+
+  #yes {
+    background: #ff5c8a;
+    color: #fff;
+  }
+
+  #no {
+    background: #ddd;
+    color: #444;
+    position: absolute;
+    left: 60%;
+  }
+
+  /* BIGGER ENVELOPE */
+  .envelope-container {
+    display: none;
+    margin-top: 30px;
+    position: relative;
+    width: 340px;
+    height: 400px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .envelope {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #ffb6c1;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #ff8fab;
+    clip-path: polygon(0 0, 100% 0, 50% 55%);
+    transform-origin: top;
+    transition: transform 0.9s ease;
+    z-index: 3;
+  }
+
+  .envelope.open .flap {
+    transform: rotateX(180deg);
+  }
+
+  /* BIGGER LETTER */
+  .letter {
+    position: absolute;
+    bottom: -160px;
+    left: 15px;
+    width: 310px;
+    height: 350
+    px;
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    font-size: 1.05rem;
+    color: #333;
+    transition: transform 1.1s ease 0.6s;
+    z-index: 2;
+  }
+
+  .envelope.open .letter {
+    transform: translateY(-170px);
+  }
+
+  .heart {
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+    animation: float 1.5s infinite alternate;
+  }
+
+  @keyframes float {
+    from { transform: translateY(0); }
+    to { transform: translateY(-6px); }
+  }
+
+  @media (max-width: 420px) {
+    .envelope-container {
+      width: 300px;
+      height: 200px;
+    }
+
+    .letter {
+      width: 270px;
+      height: 165px;
+      font-size: 1rem;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Would you like to go out with me? 💖</h1>
+
+  <div class="buttons" id="buttons">
+    <button id="yes">Yes 😊</button>
+    <button id="no">No 🙃</button>
+  </div>
+
+  <div class="envelope-container" id="envelopeBox">
+    <div class="envelope" id="envelope">
+      <div class="flap"></div>
+      <div class="letter">
+        <div class="heart">💌</div>
+        <p>
+  Sreemayee 🌸💖  
+  <br><br>
+  I don’t know how you did it 🥹✨  
+  but you just turned an ordinary moment  
+  into something really special 💫💞  
+  <br><br>
+  I’d love to get to know you better 🌷😊  
+  one smile at a time 💕🌈  
+  <br><br>
+  and I’ll try my best to end your day  
+  with a big smile on your face 😄💖
+</p>
+
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const noBtn = document.getElementById("no");
+  const yesBtn = document.getElementById("yes");
+  const buttons = document.getElementById("buttons");
+  const envelopeBox = document.getElementById("envelopeBox");
+  const envelope = document.getElementById("envelope");
+
+  noBtn.addEventListener("mouseover", () => {
+    const maxX = buttons.clientWidth - noBtn.offsetWidth;
+    const randomX = Math.random() * maxX;
+    noBtn.style.left = randomX + "px";
+  });
+
+  yesBtn.addEventListener("click", () => {
+    buttons.style.display = "none";
+    envelopeBox.style.display = "block";
+    setTimeout(() => envelope.classList.add("open"), 300);
+  });
+</script>
+
+</body>
+</html>
